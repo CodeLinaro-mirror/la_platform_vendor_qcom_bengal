@@ -6,7 +6,12 @@ ENABLE_AB ?= true
 
 # Enable Dynamic partition
 BOARD_DYNAMIC_PARTITION_ENABLE ?= true
-PRODUCT_SHIPPING_API_LEVEL ?= 29
+
+SHIPPING_API_LEVEL ?= 29
+
+ifeq ($(SHIPPING_API_LEVEL),29)
+PRODUCT_SHIPPING_API_LEVEL := 29
+endif
 
 # Temporary bring-up config -->
 ALLOW_MISSING_DEPENDENCIES := true
@@ -81,6 +86,8 @@ TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
 
 # privapp-permissions whitelisting (To Fix CTS :privappPermissionsMustBeEnforced)
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
+
+TARGET_DEFINES_DALVIK_HEAP := true
 
 $(call inherit-product, device/qcom/qssi/common64.mk)
 # Temporary bring-up config <--
@@ -226,6 +233,10 @@ PRODUCT_BOOT_JARS += tcmiface
 # Vendor property to enable advanced network scanning
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.enableadvancedscan=true
+
+# Property to disable ZSL mode
+PRODUCT_PROPERTY_OVERRIDES += \
+    camera.disable_zsl_mode=1
 
 PRODUCT_PROPERTY_OVERRIDES += \
 ro.crypto.volume.filenames_mode = "aes-256-cts" \
