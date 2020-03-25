@@ -740,6 +740,16 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>qti-gpu</instance>
         </interface>
     </hal>
+    <!-- Camera PostProcessing service -->
+    <hal format="hidl">
+        <name>vendor.qti.hardware.camera.postproc</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IPostProcService</name>
+            <instance>camerapostprocservice</instance>
+        </interface>
+    </hal>
     <!-- PASR Manager -->
     <hal format="hidl">
        <name>vendor.qti.power.pasrmanager</name>
