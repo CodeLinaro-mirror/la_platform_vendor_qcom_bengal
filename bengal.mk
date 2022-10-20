@@ -252,6 +252,15 @@ PRODUCT_PACKAGES += $(VEHICLE_NETWORKS)
 # Disable NFC for Auto
 TARGET_USES_NQ_NFC := false
 
+# CAN test tools
+PRODUCT_PACKAGES += libcwtest
+
+#VEHICLE_NETWORKS
+VEHICLE_NETWORKS += libcanwrapper
+VEHICLE_NETWORKS += canflasher
+VEHICLE_NETWORKS += libcantranslator
+PRODUCT_PACKAGES += $(VEHICLE_NETWORKS)
+
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
