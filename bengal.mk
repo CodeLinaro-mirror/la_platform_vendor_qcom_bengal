@@ -244,6 +244,10 @@ VEHICLE_NETWORKS += vendor.qti.hardware.automotive.vehicle@1.0-service
 VEHICLE_NETWORKS += vendor.qti.hardware.automotive.vehicle@1.0-service.rc
 VEHICLE_NETWORKS += android.hardware.automotive.vehicle@2.0-manager-lib
 PRODUCT_PACKAGES += $(VEHICLE_NETWORKS)
+
+# Disable NFC for Auto
+TARGET_USES_NQ_NFC := false
+
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
