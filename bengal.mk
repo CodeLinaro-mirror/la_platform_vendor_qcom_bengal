@@ -239,6 +239,11 @@ ro.crypto.allow_encrypt_override = true
 PRODUCT_PACKAGES += init.qti.dcvs.sh
 PRODUCT_PACKAGES += android.hardware.lights-service.qti
 
+#VEHICLE_NETWORKS
+VEHICLE_NETWORKS += vendor.qti.hardware.automotive.vehicle@1.0-service
+VEHICLE_NETWORKS += vendor.qti.hardware.automotive.vehicle@1.0-service.rc
+VEHICLE_NETWORKS += android.hardware.automotive.vehicle@2.0-manager-lib
+PRODUCT_PACKAGES += $(VEHICLE_NETWORKS)
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
