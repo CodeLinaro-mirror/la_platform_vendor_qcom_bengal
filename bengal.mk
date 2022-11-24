@@ -266,6 +266,67 @@ PRODUCT_PACKAGES += $(VEHICLE_NETWORKS)
 #----------------------------------------------------------------------
 include device/qcom/wlan/bengal/wlan.mk
 
+#SOFTSKU
+#SOFTSKU += softsku
+#SOFTSKU += car2cloud.conf
+
+#MOSQUITTO
+MOSQUITTO += mosquitto
+MOSQUITTO += mosquitto.conf
+MOSQUITTO += libmosquitto.so
+
+#EDGEHUB
+EDGEHUB += c2c_hub
+EDGEHUB += dm
+EDGEHUB += softsku_manager
+EDGEHUB += libc2cutils
+EDGEHUB += libsoa
+EDGEHUB += libssil
+EDGEHUB += c2c_default.conf
+EDGEHUB += c2c_vehicle.json
+EDGEHUB += cmd_stub.conf
+EDGEHUB += cmd_svc.conf
+EDGEHUB += dm.conf
+EDGEHUB += side_loaded.conf
+EDGEHUB += sim_comm_info.json
+EDGEHUB += softsku.conf
+EDGEHUB += tele_service.conf
+
+#PAHO
+PAHO += libpaho-mqtt3c
+PAHO += libpaho-mqtt3cs
+
+#PRODUCT_PACKAGES += $(SOFTSKU)
+PRODUCT_PACKAGES += $(EDGEHUB)
+PRODUCT_PACKAGES += $(MOSQUITTO)
+PRODUCT_PACKAGES += $(PAHO)
+
+#SOFTSKU_DBG
+#SOFTSKU_DBG += softsku
+#SOFTSKU_DBG += car2cloud.conf
+
+#EDGEHUB_DBG
+EDGEHUB_DBG += c2c_hub
+EDGEHUB_DBG += dm
+EDGEHUB_DBG += softsku_manager
+EDGEHUB_DBG += libc2cutils
+EDGEHUB_DBG += libsoa
+EDGEHUB_DBG += libssil
+EDGEHUB_DBG += c2c_default.conf
+EDGEHUB_DBG += c2c_vehicle.json
+EDGEHUB_DBG += cmd_stub.conf
+EDGEHUB_DBG += cmd_svc.conf
+EDGEHUB_DBG += dm.conf
+EDGEHUB_DBG += side_loaded.conf
+EDGEHUB_DBG += sim_comm_info.json
+EDGEHUB_DBG += softsku.conf
+EDGEHUB_DBG += tele_service.conf
+
+#PRODUCT_PACKAGES_DEBUG += $(SOFTSKU_DBG)
+PRODUCT_PACKAGES_DEBUG += $(EDGEHUB_DBG)
+PRODUCT_PACKAGES_DEBUG += $(MOSQUITTO)
+PRODUCT_PACKAGES_DEBUG += $(PAHO)
+
 ###################################################################################
 # This is the End of target.mk file.
 # Now, Pickup other split product.mk files:
