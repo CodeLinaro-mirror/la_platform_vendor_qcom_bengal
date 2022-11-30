@@ -33,32 +33,6 @@ on early-init
     write /proc/sys/kernel/sched_boost 1
     exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.qti.early_init.sh
     setprop ro.soc.model ${ro.vendor.qti.soc_model}
-    # b2c binaries permissions
-    chown system system /mnt/vendor/persist/data/c2c
-    chown system system /mnt/vendor/persist/data/c2c/c2c_vehicle.json
-    chmod 0664 /mnt/vendor/persist/data/c2c/c2c_vehicle.json
-    chown system system /mnt/vendor/persist/data/c2c/side_loaded.conf
-    chmod 0664 /mnt/vendor/persist/data/c2c/side_loaded.conf
-    chown system system /mnt/vendor/persist/data/c2c/c2c_default.conf
-    chmod 0664 /mnt/vendor/persist/data/c2c/c2c_default.conf
-    chown system system /mnt/vendor/persist/data/c2c/cacert.pem
-    chmod 0664 /mnt/vendor/persist/data/c2c/cacert.pem
-    chown system system /mnt/vendor/persist/data/c2c/private.pem.key
-    chmod 0664 /mnt/vendor/persist/data/c2c/private.pem.key
-    chown system system /mnt/vendor/persist/data/c2c/clientcert.pem.crt
-    chmod 0664 /mnt/vendor/persist/data/c2c/clientcert.pem.crt
-    chown system system /mnt/vendor/persist/data/c2c/mosquitto.conf
-    chmod 0664 /mnt/vendor/persist/data/c2c/mosquitto.conf
-    chown system system /mnt/vendor/persist/data/c2c/dm.conf
-    chmod 0664 /mnt/vendor/persist/data/c2c/dm.conf
-    chown system system /mnt/vendor/persist/data/c2c/sim_comm_info.json
-    chmod 0664 /mnt/vendor/persist/data/c2c/sim_comm_info.json
-    chown system system /mnt/vendor/persist/data/c2c/tele_service.conf
-    chmod 0664 /mnt/vendor/persist/data/c2c/tele_service.conf
-    chown system system /mnt/vendor/persist/data/c2c/cmd_svc.conf
-    chmod 0664 /mnt/vendor/persist/data/c2c/cmd_svc.conf
-    chown system system /mnt/vendor/persist/data/c2c/cmd_stub.conf
-    chmod 0664 /mnt/vendor/persist/data/c2c/cmd_stub.conf
 
 on init
     write /dev/stune/foreground/schedtune.sched_boost_no_override 1
@@ -99,6 +73,30 @@ on post-fs-data
 
 on early-boot
     start vendor.sensors
+    # b2c binaries permissions
+    chown system system /mnt/vendor/persist/data/c2c
+    chown system system /mnt/vendor/persist/data/c2c/c2c_vehicle.json
+    chmod 0664 /mnt/vendor/persist/data/c2c/c2c_vehicle.json
+    chown system system /mnt/vendor/persist/data/c2c/side_loaded.conf
+    chmod 0664 /mnt/vendor/persist/data/c2c/side_loaded.conf
+    chown system system /mnt/vendor/persist/data/c2c/c2c_default.conf
+    chmod 0664 /mnt/vendor/persist/data/c2c/c2c_default.conf
+    chown system system /mnt/vendor/persist/data/c2c/cacert.pem
+    chmod 0664 /mnt/vendor/persist/data/c2c/cacert.pem
+    chown system system /mnt/vendor/persist/data/c2c/private.pem.key
+    chmod 0664 /mnt/vendor/persist/data/c2c/private.pem.key
+    chown system system /mnt/vendor/persist/data/c2c/clientcert.pem.crt
+    chmod 0664 /mnt/vendor/persist/data/c2c/clientcert.pem.crt
+    chown system system /mnt/vendor/persist/data/c2c/dm.conf
+    chmod 0664 /mnt/vendor/persist/data/c2c/dm.conf
+    chown system system /mnt/vendor/persist/data/c2c/sim_comm_info.json
+    chmod 0664 /mnt/vendor/persist/data/c2c/sim_comm_info.json
+    chown system system /mnt/vendor/persist/data/c2c/tele_service.conf
+    chmod 0664 /mnt/vendor/persist/data/c2c/tele_service.conf
+    chown system system /mnt/vendor/persist/data/c2c/cmd_svc.conf
+    chmod 0664 /mnt/vendor/persist/data/c2c/cmd_svc.conf
+    chown system system /mnt/vendor/persist/data/c2c/cmd_stub.conf
+    chmod 0664 /mnt/vendor/persist/data/c2c/cmd_stub.conf
 
 on boot
     write /dev/cpuset/audio-app/cpus 1-2
@@ -178,7 +176,7 @@ on property:vendor.dcvs.prop=1
    start dcvs-sh
 
 #C2C SERVICES
-service mosquitto_service /vendor/bin/mosquitto -c /mnt/vendor/persist/data/c2c/mosquitto.conf
+service mosquitto_service /vendor/bin/mosquitto
     class main
     user system
     group system inet
